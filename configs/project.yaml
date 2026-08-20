@@ -1,0 +1,28 @@
+project:
+  name: mjlab
+  seed: 20260820
+
+game:
+  players: 4
+  match_rounds: null  # 待确认：每场固定局数
+  ruleset: changsha_custom_v1
+
+training:
+  shared_policy: true
+  randomize_seats: true
+  primary_objective: match_total_net_score
+  algorithm_baseline: ppo
+  recurrent_policy: true
+
+product:
+  phase_1_input: generated_games
+  phase_1_interface: cli
+  replay_visualization: true
+  camera_vision: false
+  recommendation_top_k: 3
+  target_latency_ms: 500
+
+deployment:
+  development_machine: local
+  training_machine: remote_rtx_5090
+  remote_host: null  # 待确认
