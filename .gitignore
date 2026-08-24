@@ -1,6 +1,8 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.coverage
+htmlcov/
 .mypy_cache/
 .ruff_cache/
 .venv/
@@ -13,9 +15,13 @@ artifacts/*
 checkpoints/
 runs/
 wandb/
+experiments/
+history/
+Suphx.pdf
 *.pt
 *.pth
 *.onnx
+*.egg-info/
 *.log
 *.parquet
 *.npz

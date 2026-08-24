@@ -1,0 +1,11 @@
+name: gcw_mjlab
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -e .[dev,replay,train]
+
+# CUDA版PyTorch按机器驱动单独安装，避免Conda环境解析到不支持RTX 5090的旧构建：
+# python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu128

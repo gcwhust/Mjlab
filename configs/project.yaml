@@ -1,10 +1,11 @@
 project:
   name: mjlab
   seed: 20260820
+  conda_env: gcw_mjlab
 
 game:
   players: 4
-  match_rounds: null  # 待确认：每场固定局数
+  match_rounds: 8
   ruleset: changsha_custom_v1
 
 training:
@@ -13,6 +14,20 @@ training:
   primary_objective: match_total_net_score
   algorithm_baseline: ppo
   recurrent_policy: true
+  oracle_guiding:
+    privileged_groups: [opponent_hands, wall_counts, wall_order]
+    deployment_keep_rate: 0.0
+    train_discard_first: true
+  league:
+    latest_seats: 2
+    recent_seats: 1
+    diverse_seats: 1
+    randomize_seats: true
+  rollout:
+    multiprocessing_start_method: spawn
+    environment_workers: 16
+    worker_range: [16, 32]
+    chunksize: 1
 
 product:
   phase_1_input: generated_games
@@ -25,4 +40,7 @@ product:
 deployment:
   development_machine: local
   training_machine: remote_rtx_5090
-  remote_host: null  # 待确认
+  remote_host: local_dual_rtx5090
+  train_gpu: 0
+  max_training_hours: 24
+  checkpoint_budget_gb: 40
